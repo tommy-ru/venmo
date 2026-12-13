@@ -238,8 +238,8 @@
         <h1>Payment</h1>
         <p class="date">December 11, 2026, 9:04 PM</p> <!-- TIME AND DATE -->
       </header>
-      <section class="card hero"><img class="crest" src="./apd.jpg" alt="Profile picture"> <!-- CHANGE profile.jpg to frat name jpg | PROFILE PICTURE -->
-        <div class="name">Max Fountain</div> <!-- NAME -->
+      <section class="card hero"><img class="crest" alt="Profile picture" hidden>
+        <div class="name">Profile unavailable</div>
         <div class="amount">-$15</div> <!-- AMOUNT -->
         <div class="memo">&quot;.&quot;</div><button class="details-btn" onclick="document.getElementById('transaction').scrollIntoView({behavior:'smooth'})">More details</button>
       </section><a class="pay" href="#transaction">Pay or request</a>
@@ -262,7 +262,7 @@
         </div>
         <div class="field">
           <div class="muted">Paid to</div>
-          <div class="value">@ApdMax</div> <!-- venmo @ -->
+          <div class="value" id="handle">Unconfigured</div>
         </div>
         <div class="field">
           <div class="muted">Type of transaction</div>
@@ -275,5 +275,20 @@
       </section>
       <div class="footer"></div>
     </main>
+    <script src="./profiles.js"></script>
+    <script>
+      const photo = document.querySelector(".crest");
+      const profile = profiles[selectedImage];
+      if (profile) {
+        photo.src = "./" + selectedImage;
+        photo.hidden = false;
+        if (profile.name.trim() && profile.handle.trim()) {
+          document.querySelector(".name").textContent = profile.name.trim();
+          document.getElementById("handle").textContent = "@" + profile.handle.trim().replace(/^@+/, "");
+        } else {
+          document.querySelector(".name").textContent = "Profile unconfigured";
+        }
+      }
+    </script>
   </body>
 </html>
